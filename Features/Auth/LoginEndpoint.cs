@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Options;
 
 public static class LoginEndpoint
 {
@@ -8,7 +9,7 @@ public static class LoginEndpoint
         app.MapPost("/login", async (LoginRequest req,
     AppDbContext db,
     TokenService tokenService,
-    IConfiguration config,
+    IOptions<JwtOptions> config,
     HttpContext ctx,
     IPasswordHasher<User> passwordHasher) =>
         {
@@ -25,7 +26,7 @@ public static class LoginEndpoint
 
             var accessToken = tokenService.GenerateAccessToken(user);
             var rawRefreshToken = tokenService.GenerateRefreshToken();
-            var refreshDays = config.GetValue<int>("Jwt:RefreshTokenExpirationDays");
+            var refreshDays = config.Value.RefreshTokenExpirationDays;
 
             db.RefreshTokens.Add(new RefreshToken
             {

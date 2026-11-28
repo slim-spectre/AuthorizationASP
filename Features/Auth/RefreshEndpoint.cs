@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using SQLitePCL;
+using Microsoft.Extensions.Options;
 
 
 public static class RefreshEndpoint
@@ -8,7 +8,7 @@ public static class RefreshEndpoint
     {
         app.MapPost("/refresh", async (AppDbContext db,
     TokenService tokenService,
-    IConfiguration config,
+    IOptions<JwtOptions> config,
     HttpContext ctx,
     ILogger<Program> logger) =>
         {
@@ -38,7 +38,7 @@ public static class RefreshEndpoint
 
             var newAccessToken = tokenService.GenerateAccessToken(storedToken.User);
             var newRawRefreshToken = tokenService.GenerateRefreshToken();
-            var refreshDays = config.GetValue<int>("Jwt:RefreshTokenExpirationDays");
+            var refreshDays = config.Value.RefreshTokenExpirationDays;
 
             db.RefreshTokens.Add(new RefreshToken
             {

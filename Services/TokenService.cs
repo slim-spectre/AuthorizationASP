@@ -3,21 +3,22 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Options;
 
 
 public class TokenService
 {
-    private readonly IConfiguration _config;
+    private readonly IOptions<JwtOptions> _config;
 
-    public TokenService(IConfiguration config)
+    public TokenService(IOptions<JwtOptions> config)
     {
         _config = config;
     }
 
     public string GenerateAccessToken(User user)
     {
-        var secretKey = _config["Jwt:Secret"];
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey!));
+        var secretKey = _config.Value.Secret;
+        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var claims = new List<Claim>
@@ -29,14 +30,14 @@ public class TokenService
         };
 
         var expires = DateTime.UtcNow.AddMinutes(
-            _config.GetValue<int>("Jwt:AccessTokenExpirationMinutes"));
+            _config.Value.AccessTokenExpirationMinutes);
 
         var tokenDescriptor = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(claims),
             Expires = expires,
-            Issuer = _config["Jwt:Issuer"],
-            Audience = _config["Jwt:Audience"],
+            Issuer = _config.Value.Issuer,
+            Audience = _config.Value.Audience,
             SigningCredentials = credentials
         };
 
