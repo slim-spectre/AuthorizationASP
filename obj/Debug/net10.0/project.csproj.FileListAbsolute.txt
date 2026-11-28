@@ -152,3 +152,12 @@ D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\Microsof
 D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\apiAcceptor\.oxlintrc.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\apiAcceptor\package-lock.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\apiAcceptor\package.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\apiAcceptor\tsconfig.app.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\apiAcceptor\tsconfig.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\apiAcceptor\tsconfig.node.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\package-lock.json
+D:\Programming\aspNet-homeworks\authorization\project\bin\Debug\net10.0\front\package.json
+D:\Programming\aspNet-homeworks\authorization\project\obj\Debug\net10.0\project.sourcelink.json
